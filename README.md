@@ -1,167 +1,365 @@
-🤖 AI Voice Assistant Vapi
+# AI Voice Assistant Vapi - Backend API
 
-<div align="center">
+A comprehensive FastAPI backend system that powers voice assistant functionality through Vapi integration. This system manages todos, reminders, and calendar events with SQLite database storage and provides structured API endpoints for voice-activated commands.
 
-![AI/ML](https://img.shields.io/badge/AI%2FML-Complex-blue?style=for-the-badge)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-D71F00?style=for-the-badge&logo=sqlalchemy&logoColor=white)
+## Author
+**Macha Praveen**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![Stars](https://img.shields.io/github/stars/machapraveen/ai-voice-assistant-vapi?style=for-the-badge)](https://github.com/machapraveen/ai-voice-assistant-vapi/stargazers)
-[![Issues](https://img.shields.io/github/issues/machapraveen/ai-voice-assistant-vapi?style=for-the-badge)](https://github.com/machapraveen/ai-voice-assistant-vapi/issues)
+## Overview
 
-</div>
+This project implements a sophisticated backend API designed to work with Vapi (Voice AI Platform) for creating voice-activated personal assistance features. The system provides full CRUD operations for todos, reminders, and calendar events with proper data validation and error handling.
 
-## 🎯 Overview
+## Features
 
-Voice assistant backend with todo, reminder, and calendar management via Vapi integration
+### Core Functionality
+- **Todo Management**: Create, read, update, complete, and delete tasks
+- **Reminder System**: Set and manage reminders with importance levels
+- **Calendar Integration**: Full calendar event management with datetime support
+- **Voice Command Processing**: Structured API endpoints for Vapi tool calls
+- **Database Management**: SQLite with SQLAlchemy ORM
 
-This complex AI/ML project demonstrates advanced techniques and modern development practices, featuring cutting-edge implementations and professional-grade architecture.
+### API Architecture
+- **FastAPI Framework**: High-performance async API with automatic documentation
+- **Pydantic Models**: Request/response validation and serialization
+- **SQLAlchemy ORM**: Database abstraction with relationship management
+- **Dependency Injection**: Database session management
+- **Error Handling**: Comprehensive HTTP exception handling
 
-## ✨ Key Features
+## Technology Stack
 
-- 🔥 **Voice command processing**
-- 🔥 **Database operations**
-- 🔥 **Todo management**
-- 🔥 **Calendar integration**
-- 🔥 **Reminder system**
-- 🔥 **API endpoints**
+- **FastAPI**: Modern Python web framework for building APIs
+- **SQLAlchemy**: SQL toolkit and ORM
+- **Pydantic**: Data validation using Python type annotations
+- **SQLite**: Lightweight database for data persistence
+- **Python 3.7+**: Core programming language
 
-## 🛠️ Technology Stack
+## Database Schema
 
-- **Python**
-- **FastAPI**
-- **SQLAlchemy**
-- **Pydantic**
-- **SQLite**
+### Tables Structure
 
-## 🚀 Quick Start
-
-### 1️⃣ Clone the Repository
-```bash
-git clone https://github.com/machapraveen/ai-voice-assistant-vapi.git
-cd ai-voice-assistant-vapi
-```
-
-### 2️⃣ Install Dependencies
-```bash
-# For Python projects
-pip install -r requirements.txt
-
-# For React projects (if applicable)
-npm install
-
-# For Docker projects (if applicable)
-docker-compose up
-```
-
-### 3️⃣ Run the Application
-```bash
-# Python applications
-python main.py  # or app.py
-
-# Jupyter notebooks
-jupyter notebook
-
-# Django projects
-python manage.py runserver
-
-# React applications
-npm start
-```
-
-## 📖 Usage
-
-This project offers comprehensive functionality for voice assistant backend with todo, reminder, and calendar management via vapi integration. Detailed usage instructions and examples will be provided based on the specific implementation requirements.
-
-### Basic Usage Example
 ```python
-# Example code snippet will be added based on the project structure
-# This demonstrates how to use the main functionality
+# Todo Model
+class Todo(Base):
+    __tablename__ = 'todos'
+    id = Column(Integer, primary_key=True, index=True)
+    title = Column(String, index=True)
+    description = Column(String, nullable=True)
+    completed = Column(Boolean, default=False)
+
+# Reminder Model  
+class Reminder(Base):
+    __tablename__ = 'reminders'
+    id = Column(Integer, primary_key=True, index=True)
+    reminder_text = Column(String)
+    importance = Column(String)
+
+# Calendar Event Model
+class CalendarEvent(Base):
+    __tablename__ = 'calendar_events'
+    id = Column(Integer, primary_key=True, index=True)
+    title = Column(String, index=True)
+    description = Column(String)
+    event_from = Column(DateTime)
+    event_to = Column(DateTime)
 ```
 
-## 🏗️ Project Structure
+## API Endpoints
 
+### Todo Management
+
+**Create Todo**
+```python
+POST /create_todo/
+# Vapi Request Format:
+{
+  "message": {
+    "toolCalls": [{
+      "id": "call_id",
+      "function": {
+        "name": "createTodo",
+        "arguments": {
+          "title": "Task title",
+          "description": "Task description"
+        }
+      }
+    }]
+  }
+}
 ```
-ai-voice-assistant-vapi/
-├── README.md
-├── requirements.txt (if Python)
-├── src/                    # Source code
-├── tests/                  # Unit tests
-├── docs/                   # Documentation
-└── examples/               # Usage examples
+
+**Get Todos**
+```python
+POST /get_todos/
+# Returns all todos with completion status
 ```
 
-## 🧪 Testing
+**Complete Todo**
+```python
+POST /complete_todo/
+# Arguments: {"id": todo_id}
+```
 
-Run the test suite to ensure everything works correctly:
+**Delete Todo**
+```python
+POST /delete_todo/
+# Arguments: {"id": todo_id}
+```
+
+### Reminder Management
+
+**Add Reminder**
+```python
+POST /add_reminder/
+# Arguments: {
+#   "reminder_text": "Reminder content",
+#   "importance": "high|medium|low"
+# }
+```
+
+**Get Reminders**
+```python
+POST /get_reminders/
+# Returns all active reminders
+```
+
+**Delete Reminder**
+```python
+POST /delete_reminder/
+# Arguments: {"id": reminder_id}
+```
+
+### Calendar Management
+
+**Add Calendar Event**
+```python
+POST /add_calendar_entry/
+# Arguments: {
+#   "title": "Event title",
+#   "description": "Event description",
+#   "event_from": "2024-01-01T10:00:00",
+#   "event_to": "2024-01-01T11:00:00"
+# }
+```
+
+**Get Calendar Events**
+```python
+POST /get_calendar_entries/
+# Returns all calendar events with datetime info
+```
+
+**Delete Calendar Event**
+```python
+POST /delete_calendar_entry/
+# Arguments: {"id": event_id}
+```
+
+## Installation
 
 ```bash
-# Python projects
-python -m pytest tests/
+# Clone the repository
+git clone <repository-url>
+cd "AI Voice Assistant Vapi"
 
-# Node.js projects
-npm test
-
-# Django projects
-python manage.py test
+# Install dependencies
+pip install fastapi uvicorn sqlalchemy pydantic python-multipart
 ```
 
-## 📊 Performance
+## Usage
 
-This project has been optimized for performance with:
-- Efficient algorithms and data structures
-- Memory optimization techniques
-- Scalable architecture design
-- Comprehensive error handling
+### Running the Server
 
-## 🔮 Roadmap
+```python
+# Start the FastAPI server
+uvicorn app:app --reload
 
-- [ ] Enhanced performance optimizations
-- [ ] Additional feature implementations
-- [ ] Mobile/responsive design improvements
-- [ ] Advanced analytics and monitoring
-- [ ] API documentation and examples
-- [ ] Integration with cloud services
+# Server will be available at:
+# http://localhost:8000
+# API Documentation: http://localhost:8000/docs
+```
 
-## 🤝 Contributing
+### Vapi Integration
 
-Contributions are always welcome! Here's how you can help:
+The API is designed to work with Vapi tool calls. Each endpoint expects a specific request format:
 
-1. **Fork the Project**
-2. **Create your Feature Branch** (`git checkout -b feature/AmazingFeature`)
-3. **Commit your Changes** (`git commit -m 'Add some AmazingFeature'`)
-4. **Push to the Branch** (`git push origin feature/AmazingFeature`)
-5. **Open a Pull Request**
+```python
+class VapiRequest(BaseModel):
+    message: Message
 
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull requests.
+class Message(BaseModel):
+    toolCalls: list[ToolCall]
 
-## 📜 License
+class ToolCall(BaseModel):
+    id: str
+    function: ToolCallFunction
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+class ToolCallFunction(BaseModel):
+    name: str
+    arguments: str | dict
+```
 
-## 🌟 Acknowledgments
+### Database Initialization
 
-- Thanks to the open-source community for inspiration and resources
-- Built with passion for advancing technology and innovation
-- Special thanks to all contributors and supporters
+The database is automatically created when the application starts:
 
-## 📞 Contact & Support
+```python
+Base.metadata.create_all(bind=engine)
+```
 
-**Praveen Kumar Macha**
-- 🐙 GitHub: [@machapraveen](https://github.com/machapraveen)
-- 📧 Email: machapraveen@example.com
-- 🔗 Project Link: [https://github.com/machapraveen/ai-voice-assistant-vapi](https://github.com/machapraveen/ai-voice-assistant-vapi)
+## Code Examples
 
-For support, email machapraveen@example.com or open an issue on GitHub.
+### Creating a Todo via API
+
+```python
+import requests
+
+# Create todo through Vapi format
+response = requests.post("http://localhost:8000/create_todo/", json={
+    "message": {
+        "toolCalls": [{
+            "id": "call_123",
+            "function": {
+                "name": "createTodo",
+                "arguments": {
+                    "title": "Complete project documentation",
+                    "description": "Write comprehensive README files"
+                }
+            }
+        }]
+    }
+})
+
+# Response format:
+# {
+#   "results": [{
+#     "toolCallId": "call_123",
+#     "result": "success"
+#   }]
+# }
+```
+
+### Adding Calendar Event
+
+```python
+# Add calendar event
+response = requests.post("http://localhost:8000/add_calendar_entry/", json={
+    "message": {
+        "toolCalls": [{
+            "id": "call_456", 
+            "function": {
+                "name": "addCalendarEntry",
+                "arguments": {
+                    "title": "Team Meeting",
+                    "description": "Weekly sync with development team",
+                    "event_from": "2024-01-15T10:00:00",
+                    "event_to": "2024-01-15T11:00:00"
+                }
+            }
+        }]
+    }
+})
+```
+
+## Error Handling
+
+The API includes comprehensive error handling:
+
+```python
+# Missing required fields
+raise HTTPException(status_code=400, detail="Missing required fields")
+
+# Resource not found
+raise HTTPException(status_code=404, detail="Todo not found")
+
+# Invalid request format
+raise HTTPException(status_code=400, detail="Invalid Request")
+
+# Invalid date format
+raise HTTPException(status_code=400, detail="Invalid date format. Use ISO format.")
+```
+
+## Project Structure
+
+```
+AI Voice Assistant Vapi/
+├── app.py                  # Main FastAPI application
+├── README.md               # This documentation
+└── database.db             # SQLite database (auto-generated)
+```
+
+## Response Models
+
+The API uses Pydantic models for structured responses:
+
+```python
+class TodoResponse(BaseModel):
+    id: int
+    title: str
+    description: Union[str, None]
+    completed: bool
+    
+    class Config:
+        orm_mode = True
+
+class ReminderResponse(BaseModel):
+    id: int
+    reminder_text: str
+    importance: str
+
+class CalendarEventResponse(BaseModel):
+    id: int
+    title: str
+    description: Union[str, None]
+    event_from: datetime
+    event_to: datetime
+```
+
+## Development Features
+
+- **Auto-reload**: Development server with hot reload
+- **Interactive Documentation**: Swagger UI at `/docs`
+- **Type Safety**: Full typing with Pydantic and SQLAlchemy
+- **Database Migrations**: Automatic table creation
+- **Session Management**: Proper database connection handling
+
+## Use Cases
+
+### Personal Assistant Integration
+- Voice-activated todo creation and management
+- Calendar event scheduling through voice commands
+- Reminder setting with importance prioritization
+
+### Smart Home Integration
+- Task management for household activities
+- Appointment scheduling and reminders
+- Family calendar coordination
+
+### Business Applications
+- Meeting scheduling and task tracking
+- Project milestone reminders
+- Team coordination through voice commands
+
+## Requirements
+
+- Python 3.7+
+- FastAPI
+- SQLAlchemy
+- Pydantic
+- Uvicorn (ASGI server)
+- Vapi platform account for voice integration
+
+## Future Enhancements
+
+- **Authentication**: User-based access control
+- **Notifications**: Push notification integration
+- **Recurring Events**: Support for repeating calendar events
+- **Categories**: Todo and reminder categorization
+- **Search**: Full-text search across all data
+- **Export**: Data export capabilities
+
+## License
+
+This project is available for educational and research purposes.
 
 ---
 
-<div align="center">
-
-**⭐ If you found this project helpful, please give it a star! ⭐**
-
-Made with ❤️ by [Praveen Kumar Macha](https://github.com/machapraveen)
-
-</div>
+*This backend API demonstrates professional-grade FastAPI development with voice assistant integration, showcasing modern Python web development practices.*
